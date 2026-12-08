@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
@@ -8,6 +9,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+Route::get('/galeri', [GalleryController::class, 'publicIndex'])->name('galeri.index');
 
 // Autentikasi Admin
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
@@ -21,7 +24,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     })->name('dashboard');
 
     Route::resource('users', AdminUserController::class)->except(['show']);
+    Route::resource('galleries', GalleryController::class)->except(['show']);
 });
+
 // Route streaming video agar mendukung skip/seek saat pakai php artisan serve
 Route::get('/stream-video/{filename}', function ($filename) {
     $path = public_path('videos/' . basename($filename));
