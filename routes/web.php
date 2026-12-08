@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\AdminWahanaController;
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 
@@ -8,6 +9,23 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+// Halaman Publik Wahana & Fasilitas
+Route::get('/wahana', [AdminWahanaController::class, 'publicIndex'])->name('wahana.public');
+
+// Streaming video agar mendukung skip/seek saat pakai php artisan serve
+Route::get('/stream-video/{filename}', function ($filename) {
+    $path = public_path('videos/' . basename($filename));
+
+    if (!file_exists($path)) {
+        abort(404);
+    }
+
+    return response()->file($path, [
+        'Content-Type' => 'video/mp4',
+        'Accept-Ranges' => 'bytes',
+    ]);
+})->name('video.stream');
 
 // Autentikasi Admin
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
@@ -21,17 +39,5 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     })->name('dashboard');
 
     Route::resource('users', AdminUserController::class)->except(['show']);
+    Route::resource('wahana', AdminWahanaController::class)->except(['show']);
 });
-// Route streaming video agar mendukung skip/seek saat pakai php artisan serve
-Route::get('/stream-video/{filename}', function ($filename) {
-    $path = public_path('videos/' . basename($filename));
-
-    if (!file_exists($path)) {
-        abort(404);
-    }
-
-    return response()->file($path, [
-        'Content-Type' => 'video/mp4',
-        'Accept-Ranges' => 'bytes',
-    ]);
-})->name('video.stream');

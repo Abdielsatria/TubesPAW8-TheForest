@@ -10,13 +10,17 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['email' => 'admin@forestisland.id'],
-            [
-                'name' => 'Admin Wisata',
-                'password' => Hash::make('password123'),
-                'role' => 'Super Admin',
-            ]
-        );
+    User::updateOrCreate(
+        ['email' => 'admin@forestisland.id'],
+        [
+            'name' => 'Admin Wisata',
+            'password' => Hash::make('password123'),
+            'role' => 'Super Admin',
+        ]
+    );
+
+    $this->call([
+        WahanaSeeder::class,
+    ]);
     }
 }
