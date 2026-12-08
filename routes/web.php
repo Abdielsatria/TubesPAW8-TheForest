@@ -1,13 +1,23 @@
 <?php
 
+use App\Http\Controllers\AdminPromoController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AuthController;
+use App\Models\Promo;
 use Illuminate\Support\Facades\Route;
 
 // Halaman Publik
 Route::get('/', function () {
     return view('landing');
 })->name('home');
+
+$renderTiketPromo = function () {
+    $promos = Promo::where('is_active', true)->latest()->get();
+    return view('tiket-promo', compact('promos'));
+};
+
+Route::get('/tiket-promo', $renderTiketPromo)->name('tiket-promo');
+Route::get('/promo', $renderTiketPromo)->name('promo');
 
 // Autentikasi Admin
 Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
@@ -21,7 +31,9 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     })->name('dashboard');
 
     Route::resource('users', AdminUserController::class)->except(['show']);
+    Route::resource('promo', AdminPromoController::class)->except(['show']);
 });
+
 // Route streaming video agar mendukung skip/seek saat pakai php artisan serve
 Route::get('/stream-video/{filename}', function ($filename) {
     $path = public_path('videos/' . basename($filename));
