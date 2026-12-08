@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\GalleryController;
 use App\Http\Controllers\AdminUserController;
 use App\Http\Controllers\AdminWahanaController;
 use App\Http\Controllers\AuthController;
@@ -10,8 +11,8 @@ Route::get('/', function () {
     return view('landing');
 })->name('home');
 
-// Halaman Publik Wahana & Fasilitas
 Route::get('/wahana', [AdminWahanaController::class, 'publicIndex'])->name('wahana.public');
+Route::get('/galeri', [GalleryController::class, 'publicIndex'])->name('galeri.index');
 
 // Streaming video agar mendukung skip/seek saat pakai php artisan serve
 Route::get('/stream-video/{filename}', function ($filename) {
@@ -40,4 +41,5 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::resource('users', AdminUserController::class)->except(['show']);
     Route::resource('wahana', AdminWahanaController::class)->except(['show']);
+    Route::resource('galleries', GalleryController::class)->except(['show']);
 });

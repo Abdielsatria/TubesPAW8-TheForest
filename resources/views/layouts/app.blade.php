@@ -61,10 +61,6 @@
             color: var(--forest-dark);
             font-weight: 600;
         }
-        .nav-link-custom:hover, .nav-link-custom.active {
-            color: var(--forest-dark);
-            font-weight: 600;
-        }
         .footer-link {
             color: rgba(255, 255, 255, 0.65);
             text-decoration: none;
@@ -131,7 +127,6 @@
     </main>
 
     {{-- FOOTER --}}
-{{-- FOOTER --}}
     <footer class="bg-forest text-white mt-5 pt-5 pb-4">
         <div class="container">
             <div class="row g-4 pb-4">
@@ -202,5 +197,6 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>

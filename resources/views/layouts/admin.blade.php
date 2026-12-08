@@ -101,7 +101,7 @@
     {{-- SIDEBAR KIRI --}}
     <aside class="sidebar">
         {{-- Logo CMS --}}
-      <div class="p-3 border-bottom d-flex align-items-center gap-2" style="height: 70px;">
+        <div class="p-3 border-bottom d-flex align-items-center gap-2" style="height: 70px;">
             <img src="{{ asset('images/logo.png') }}" alt="Logo"
                  style="height: 36px; width: auto; object-fit: contain;">
             <div>
@@ -128,8 +128,8 @@
                 <i class="bi bi-ticket-perforated"></i>
                 <span>Tiket &amp; Promo</span>
             </a>
-            <a href="{{ url('/admin/galeri') }}"
-               class="sidebar-link {{ request()->is('admin/galeri*') ? 'active' : '' }}">
+            <a href="{{ route('admin.galleries.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.galleries.*') ? 'active' : '' }}">
                 <i class="bi bi-images"></i>
                 <span>Galeri Foto</span>
             </a>
@@ -206,5 +206,6 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    @stack('scripts')
 </body>
 </html>
