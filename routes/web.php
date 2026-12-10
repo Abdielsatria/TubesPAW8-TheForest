@@ -38,10 +38,15 @@ Route::get('/stream-video/{filename}', function ($filename) {
     ]);
 })->name('video.stream');
 
-// Autentikasi Admin
-Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/admin/login', [AuthController::class, 'login'])->name('login.post');
-Route::post('/admin/logout', [AuthController::class, 'logout'])->name('logout');
+// Autentikasi Admin (Login hanya untuk Guest, Logout hanya untuk yang sudah Login)
+Route::middleware('guest')->group(function () {
+    Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
+    Route::post('/admin/login', [AuthController::class, 'login'])->name('login.post');
+});
+
+Route::post('/admin/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
 
 // Area Admin (Wajib Login)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
@@ -49,7 +54,12 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
         return view('admin.dashboard');
     })->name('dashboard');
 
-    Route::resource('users', AdminUserController::class)->except(['show']);
+    // Khusus Super Admin
+    Route::middleware('super_admin')->group(function () {
+        Route::resource('users', AdminUserController::class)->except(['show']);
+    });
+
+    // Bisa diakses Super Admin & Admin Konten
     Route::resource('wahana', AdminWahanaController::class)->except(['show']);
     Route::resource('galleries', GalleryController::class)->except(['show']);
     Route::resource('promo', AdminPromoController::class)->except(['show']);
